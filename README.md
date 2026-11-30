@@ -191,13 +191,21 @@ En local, l'envoi d'e-mails est configuré sur le driver journal (`MAIL_MAILER=l
 
 #### Récupérer facilement votre code 2FA :
 
-- **Sous Windows (PowerShell)** :
-  ```powershell
-  Get-Content storage\logs\laravel.log -Tail 30
-  ```
+Comme l'e-mail contient du code HTML (environ 60 lignes après le code), utilisez une de ces commandes pour afficher le code directement :
+
 - **Sous Linux / macOS / Git Bash** :
   ```bash
-  tail -n 30 storage/logs/laravel.log
+  tail -n 120 storage/logs/laravel.log
+  # ou directement la ligne du code :
+  grep -A 2 "temporaire" storage/logs/laravel.log | tail -n 5
+  ```
+- **Sous Windows (PowerShell)** :
+  ```powershell
+  Get-Content storage\logs\laravel.log -Tail 120
+  ```
+- **Ou directement via Artisan / Tinker** :
+  ```bash
+  php artisan tinker --execute="echo App\Models\User::first()->makeVisible(['two_factor_code'])->two_factor_code;"
   ```
 Repérez les lignes du type :
 ```text
